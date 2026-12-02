@@ -1,5 +1,5 @@
 ---
-workstation_packages:
+workstation_default_packages:
   - asciinema
   - autoconf
   - build-essential

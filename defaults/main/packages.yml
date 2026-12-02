@@ -1,0 +1,9 @@
+---
+# Paquetes del sistema que se instalan con el gestor de paquetes. Por defecto,
+# la lista de la distribución (workstation_default_packages, en vars/).
+#
+# Para reemplazarla, definir workstation_packages en group_vars, host_vars o el
+# play. No va en vars/: ahí la pisaría el include_vars de system_packages.yml,
+# que tiene más precedencia que group_vars, y solo -e la podría reemplazar.
+# El role no desinstala nada: una lista corta solo evita instalar el resto.
+workstation_packages: "{{ workstation_default_packages }}"

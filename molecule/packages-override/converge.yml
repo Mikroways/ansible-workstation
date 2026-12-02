@@ -1,0 +1,8 @@
+---
+- name: Converge
+  hosts: override
+  tasks:
+    - name: Run only the system packages tasks
+      ansible.builtin.include_role:
+        name: mikroways.workstation
+        tasks_from: system_packages.yml

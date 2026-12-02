@@ -99,6 +99,31 @@ Qué locales instalar en la máquina
 | ------------------------------------ | --------------------------------- | ----------- |
 | `workstation_locales`         | `[ es_ES.UTF-8, es_AR.UTF8, en_US.UTF8]` | Locales     |
 
+### Paquetes del sistema
+
+La lista de paquetes que se instalan con el gestor de paquetes es la de la
+distribución: compiladores, librerías `-dev`, herramientas de escritorio. En una
+máquina que no es una estación de trabajo, como un bastión, es demasiado. Para
+reemplazarla, definir `workstation_packages` en `group_vars`, `host_vars` o el
+play, sin `-e`:
+
+| Nombre                  | Default                                  | Descripción |
+| ----------------------- | ---------------------------------------- | ----------- |
+| `workstation_packages`  | `workstation_default_packages`, de `vars/` | Paquetes a instalar. Reemplaza la lista completa |
+
+```yaml
+# group_vars/bastions.yml
+workstation_packages: [git, tmux, vim, zsh]
+```
+
+La lista de la distribución es `workstation_default_packages`: es interna, no se
+define desde el proyecto. El role no desinstala nada: una lista corta solo evita
+instalar el resto. En Debian y Ubuntu la lista tiene que incluir `locales`, porque el
+role configura los locales con `locale_gen` después de instalarla. Para tener una lista
+distinta por familia de SO, usar una
+expresión en el valor, por ejemplo
+`"{{ _paquetes_debian if ansible_facts['os_family'] == 'Debian' else _paquetes_redhat }}"`.
+
 ### GitHub
 
 La instalación inicial clona muchos plugins de asdf y descarga binarios desde GitHub, lo que puede
@@ -296,6 +321,14 @@ vacías en sus plataformas:
 
 ```bash
 uv run molecule test -s apt-repos
+```
+
+El escenario `packages-override` también es chico (solo corre
+`system_packages.yml`) y prueba que `workstation_packages` se reemplaza desde
+`group_vars`, sin `-e`:
+
+```bash
+uv run molecule test -s packages-override
 ```
 
 El escenario `become-user` aplica el role a un usuario sin sudo con
