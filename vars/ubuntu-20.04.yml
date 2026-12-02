@@ -1,5 +1,5 @@
 ---
-workstation_packages:
+workstation_default_packages:
   - locales
   - bzip2
   - python3

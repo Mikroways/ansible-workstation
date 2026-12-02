@@ -1,0 +1,36 @@
+---
+# Prueba que workstation_packages se puede reemplazar desde group_vars, como
+# cualquier otra variable del role. La lista por defecto vive en vars/ como
+# workstation_default_packages. Antes vivía ahí como workstation_packages, y
+# el include_vars de system_packages.yml pisaba la de group_vars.
+dependency:
+  name: galaxy
+  options:
+    role-file: meta/requirements.yml
+driver:
+  name: docker
+platforms:
+  - name: ubuntu-2404
+    image: 'ubuntu:24.04'
+    groups:
+      - override
+  - name: debian-12
+    image: 'debian:12'
+    groups:
+      - override
+provisioner:
+  name: ansible
+  inventory:
+    group_vars:
+      all:
+        ansible_user: ansible
+        # El inventario de Molecule se carga como group_vars: es la misma
+        # precedencia que tiene el proyecto de un cliente.
+        # locales: el role llama a locale_gen después de instalar la lista, y
+        # locale_gen necesita ese paquete. Una lista propia lo tiene que incluir.
+        workstation_packages:
+          - locales
+          - tree
+          - tmux
+verifier:
+  name: ansible

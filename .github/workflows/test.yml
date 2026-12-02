@@ -40,3 +40,5 @@ jobs:
         run: uv run --no-default-groups --group ${{ matrix.ansible }} molecule test -s apt-repos
       - name: Run molecule (become_user to an unprivileged user)
         run: uv run --no-default-groups --group ${{ matrix.ansible }} molecule test -s become-user
+      - name: Run molecule (workstation_packages override from group_vars)
+        run: uv run --no-default-groups --group ${{ matrix.ansible }} molecule test -s packages-override

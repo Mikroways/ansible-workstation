@@ -1,0 +1,17 @@
+---
+- name: Verify
+  hosts: override
+  gather_facts: false
+  tasks:
+    - name: Check that the packages from group_vars are installed
+      ansible.builtin.command: "dpkg -s {{ item }}"
+      loop:
+        - locales
+        - tree
+        - tmux
+      changed_when: false
+    - name: Check that a package from the default list is not installed
+      ansible.builtin.command: dpkg -s haveged
+      register: default_only
+      changed_when: false
+      failed_when: default_only.rc == 0

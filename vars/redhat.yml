@@ -1,6 +1,6 @@
 ---
 # RHEL / RedHat-family variables
-workstation_packages:
+workstation_default_packages:
   - asciinema
   - bzip2
   - bind-utils
