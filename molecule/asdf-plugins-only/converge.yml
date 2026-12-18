@@ -1,0 +1,8 @@
+---
+- name: Converge
+  hosts: plugins_only
+  tasks:
+    - name: Run only the asdf tasks
+      ansible.builtin.include_role:
+        name: mikroways.workstation
+        tasks_from: asdf.yml
