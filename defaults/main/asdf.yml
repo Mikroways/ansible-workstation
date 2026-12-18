@@ -2,6 +2,9 @@
 workstation_asdf_download_url: "https://github.com/asdf-vm/asdf/releases/download/{{ workstation_asdf_version }}/asdf-{{ workstation_asdf_version }}-{{ ansible_facts['system'] | lower }}-amd64.tar.gz"
 workstation_asdf_dest: '{{ ansible_facts["env"]["HOME"] }}/.asdf'
 workstation_asdf_version: v0.16.7
+# false: agrega los plugins de workstation_asdf_tools, pero no instala
+# versiones ni fija la versión global. Cada persona instala las que necesita.
+workstation_asdf_install_versions: true
 workstation_asdf_tools:
   age: [ latest ]
   argocd: []
@@ -13,7 +16,6 @@ workstation_asdf_tools:
   dotnet: []
   eksctl: []
   gitleaks: [ latest ]
-  gohugo: []
   helm: [ latest ]
   helm-docs: []
   helmfile: []

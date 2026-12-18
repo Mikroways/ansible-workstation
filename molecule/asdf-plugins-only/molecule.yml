@@ -1,0 +1,24 @@
+---
+# Con workstation_asdf_install_versions: false, el role agrega los plugins de
+# la lista por defecto de workstation_asdf_tools, pero no instala versiones.
+# vm-setup usa este modo en las workstations.
+dependency:
+  name: galaxy
+  options:
+    role-file: meta/requirements.yml
+driver:
+  name: docker
+platforms:
+  - name: ubuntu-2204
+    image: 'ubuntu:22.04'
+    groups:
+      - plugins_only
+provisioner:
+  name: ansible
+  inventory:
+    group_vars:
+      all:
+        ansible_user: ansible
+        workstation_asdf_install_versions: false
+verifier:
+  name: ansible

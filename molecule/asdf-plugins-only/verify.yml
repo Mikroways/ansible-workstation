@@ -1,0 +1,30 @@
+---
+- name: Verify
+  hosts: plugins_only
+  gather_facts: false
+  vars:
+    asdf_path: "/home/ansible/.asdf/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  tasks:
+    - name: List asdf plugins
+      ansible.builtin.command: asdf plugin list
+      register: plugins
+      changed_when: false
+      environment:
+        PATH: "{{ asdf_path }}"
+    - name: Assert the plugins are added
+      ansible.builtin.assert:
+        that:
+          - "'kubectl' in plugins.stdout_lines"
+          - "'bitwarden' in plugins.stdout_lines"
+          - "'direnv' in plugins.stdout_lines"
+          - "'gohugo' not in plugins.stdout_lines"
+    - name: Find installed versions of asdf tools
+      ansible.builtin.find:
+        paths: /home/ansible/.asdf/installs
+        file_type: directory
+      register: installs
+    - name: Assert no version is installed
+      ansible.builtin.assert:
+        that:
+          - installs.matched == 0
+        fail_msg: "asdf installed: {{ installs.files | map(attribute='path') | list }}"
