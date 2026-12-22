@@ -230,6 +230,18 @@ después las versiones que necesita (`asdf install <plugin> <versión>`).
 
 Para ver un ejemplo, puede verse [`default/main/asdf.yml`](defaults/main/asdf.yml).
 
+> **Bitwarden CLI:** el default es `bitwarden: []` (solo el plugin, sin
+> versión). Desde Bitwarden CLI 2026.11.0, el zip de Linux se llama
+> `bw-oss-linux-<versión>.zip` o `bw-bit-linux-<versión>.zip`. El plugin de asdf
+> ([vixus0/asdf-bitwarden](https://github.com/vixus0/asdf-bitwarden)) todavía
+> busca `bw-linux-<versión>.zip`, y `asdf install bitwarden latest` falla. Para
+> instalar `bw` con el rol, fijá una versión anterior a 2026.11.0:
+>
+> ```yaml
+> workstation_asdf_tools:
+>   bitwarden: [ "2026.10.1" ]
+> ```
+
 #### Herramientas instaladas con el rol y sin asdf
 
 | Nombre                                | Default                                 | Descripción                            |

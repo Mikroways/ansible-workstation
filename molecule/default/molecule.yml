@@ -35,6 +35,9 @@ provisioner:
       all:
         ansible_user: ansible
         workstation_asdf_tools:
+          # 2026.10.1 es la última versión de Bitwarden CLI con el zip
+          # bw-linux-<version>.zip que busca el plugin de asdf.
+          bitwarden: [ "2026.10.1" ]
           direnv: [ "2.37.1" ]
           helm: [ "4.2.0" ]
           kubectl: [ "1.36.1" ]

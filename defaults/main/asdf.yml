@@ -10,7 +10,12 @@ workstation_asdf_tools:
   argocd: []
   awscli: [ latest ]
   aws-iam-authenticator: [ latest ]
-  bitwarden: [ latest ]
+  # Sin versión: desde Bitwarden CLI 2026.11.0 el zip de Linux se llama
+  # bw-oss-linux-<version>.zip o bw-bit-linux-<version>.zip. El plugin de asdf
+  # (vixus0/asdf-bitwarden) todavía busca bw-linux-<version>.zip y
+  # `asdf install bitwarden latest` falla. Las versiones 2026.10.1 y anteriores
+  # se instalan bien con el plugin.
+  bitwarden: []
   clusterctl: []
   direnv: [ latest ]
   dotnet: []

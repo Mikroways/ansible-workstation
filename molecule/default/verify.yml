@@ -15,6 +15,18 @@
           - tool.stat.exists == True
         success_msg: "kubectl exists"
         fail_msg: "kubectl doesn't exist"
+    - name: "Check bitwarden CLI version"
+      command: "bw --version"
+      register: bw_version
+      changed_when: false
+      environment:
+        PATH: "/home/ansible/.asdf/bin:/home/ansible/.asdf/shims:/usr/sbin:/usr/bin:/sbin:/bin"
+    - name: "Assert bitwarden CLI pinned version is installed"
+      assert:
+        that:
+          - bw_version.stdout == "2026.10.1"
+        success_msg: "bw 2026.10.1 is installed"
+        fail_msg: "bw version is {{ bw_version.stdout }}"
     - name: "Check if user shell is zsh"
       shell: "getent passwd {{ ansible_user }} | cut -d: -f7"
       register: which_shell
