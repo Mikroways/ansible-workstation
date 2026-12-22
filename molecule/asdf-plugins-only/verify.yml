@@ -5,10 +5,14 @@
   vars:
     asdf_path: "/home/ansible/.asdf/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   tasks:
+    # Se lee el YAML sin templatear: en ansible-core 2.18, include_vars con
+    # `name` templatea todo el archivo y falla por las referencias internas.
     - name: Load the role defaults for asdf
-      ansible.builtin.include_vars:
-        file: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}/defaults/main/asdf.yml"
-        name: role_asdf_defaults
+      ansible.builtin.set_fact:
+        role_asdf_defaults: >-
+          {{ lookup('ansible.builtin.file',
+                    lookup('ansible.builtin.env', 'MOLECULE_PROJECT_DIRECTORY')
+                    ~ '/defaults/main/asdf.yml') | from_yaml }}
     # Con workstation_asdf_install_versions: true, `asdf install bitwarden
     # latest` falla desde Bitwarden CLI 2026.11.0 (nombre nuevo del zip).
     - name: Assert the default has no version for bitwarden
