@@ -4,7 +4,7 @@ Todos los cambios importantes del rol `mikroways.workstation` se registran en
 este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el rol usa [Semantic Versioning](https://semver.org/lang/es/).
 
-## [Unreleased] - 2.15.0 propuesta
+## [2.15.0] - 2026-12-21
 
 ### Added
 
