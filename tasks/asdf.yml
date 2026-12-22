@@ -70,6 +70,7 @@
   changed_when: false
   environment:
     PATH: "{{ workstation_asdf_dest }}/bin:{{ ansible_facts['env']['PATH'] }}"
+  when: workstation_asdf_install_versions | bool
   loop: "{{ workstation_asdf_tools | dict2items | subelements('value') }}"
   loop_control:
     label: "Checking asdf {{ item.0.key }}@{{ item.1 }}"
@@ -83,7 +84,9 @@
   retries: 4
   delay: 3
   until: asdf_output.rc == 0
-  when: asdf_version_installed.results[asdf_tool_idx].rc != 0
+  when: >-
+    workstation_asdf_install_versions | bool and
+    asdf_version_installed.results[asdf_tool_idx].rc != 0
   environment:
     PATH: "{{ workstation_asdf_dest }}/bin:{{ ansible_facts['env']['PATH'] }}"
     GITHUB_API_TOKEN: "{{ workstation_github_api_token }}"
@@ -97,7 +100,7 @@
   register: asdf_output
   failed_when: asdf_output.rc != 0
   changed_when: false
-  when: item.value | length > 0
+  when: workstation_asdf_install_versions | bool and item.value | length > 0
   environment:
     PATH: "{{ workstation_asdf_dest }}/bin:{{ ansible_facts['env']['PATH'] }}"
   loop: "{{ workstation_asdf_tools | dict2items }}"

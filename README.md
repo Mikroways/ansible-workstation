@@ -212,6 +212,7 @@ Todo lo referente a asdf se configura con las siguientes variables:
 | `workstation_asdf_dest` | `{{ ansible_env.HOME }}/.asdf` | Directorio donde se instalará asdf |
 | `workstation_asdf_version` | `v0.16.7` | Version de asd |
 | `workstation_asdf_tools` | `{ plugin_name_1: [latest], plugin_name2: [] }`| Listado de versiones de diferentes herramientas a instalar. _A continuación explicamos el formato_ |
+| `workstation_asdf_install_versions` | `true` | Con `false`, el rol agrega los plugins de `workstation_asdf_tools`, pero no instala versiones ni fija la versión global |
 | `workstation_asdf_external_sources_plugins` | `{plugin_1: url, plugin2: url}` | Listado de urls desde donde instalar plugins. _A continuación explicaremos el formato_  |
 
 ##### Formato de `workstation_asdf_tools`
@@ -222,6 +223,10 @@ valor un listado de versiones a instalar. Si el listado de versiones es vacío,
 la lista **será la configurada como versión por defecto**.
 
 > Puede usar **latest** para instalar la última versión de un utilitario.
+
+Con `workstation_asdf_install_versions: false`, el rol ignora las versiones de
+la lista: agrega los plugins y no instala ninguna versión. Cada persona instala
+después las versiones que necesita (`asdf install <plugin> <versión>`).
 
 Para ver un ejemplo, puede verse [`default/main/asdf.yml`](defaults/main/asdf.yml).
 

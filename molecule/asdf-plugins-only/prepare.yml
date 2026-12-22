@@ -1,0 +1,9 @@
+---
+- name: Prepare
+  hosts: plugins_only
+  become: true
+  tasks:
+    - name: Install git (asdf plugin add clona repositorios)
+      ansible.builtin.apt:
+        name: git
+        update_cache: true
