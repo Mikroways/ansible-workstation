@@ -230,6 +230,27 @@ después las versiones que necesita (`asdf install <plugin> <versión>`).
 
 Para ver un ejemplo, puede verse [`default/main/asdf.yml`](defaults/main/asdf.yml).
 
+> **Bitwarden CLI:** el default es `bitwarden: [ "2026.10.1" ]`. El rol no usa
+> `latest` por dos motivos:
+>
+> - 2026.10.1 es la última versión que baja el plugin de asdf
+>   ([vixus0/asdf-bitwarden](https://github.com/vixus0/asdf-bitwarden)). Desde
+>   Bitwarden CLI 2026.11.0, el zip de Linux se llama
+>   `bw-oss-linux-<versión>.zip` o `bw-bit-linux-<versión>.zip`, y el plugin
+>   todavía busca `bw-linux-<versión>.zip`.
+> - La versión de `bw` tiene que ser compatible con nuestro servidor. Los
+>   clientes 2026.12.0 en adelante requieren
+>   [Vaultwarden 1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0),
+>   y el servidor tiene la 1.37.5.
+>
+> Con `workstation_asdf_install_versions: false` (como en `vm-setup`), el rol
+> no instala esta versión. Instalala a mano:
+>
+> ```sh
+> asdf install bitwarden 2026.10.1
+> asdf set --home bitwarden 2026.10.1
+> ```
+
 #### Herramientas instaladas con el rol y sin asdf
 
 | Nombre                                | Default                                 | Descripción                            |

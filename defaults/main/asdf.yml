@@ -10,7 +10,14 @@ workstation_asdf_tools:
   argocd: []
   awscli: [ latest ]
   aws-iam-authenticator: [ latest ]
-  bitwarden: [ latest ]
+  # Versión fija, no latest, por dos motivos:
+  # - 2026.10.1 es la última versión que baja el plugin de asdf
+  #   (vixus0/asdf-bitwarden). Desde 2026.11.0 el zip de Linux se llama
+  #   bw-oss-linux-<version>.zip o bw-bit-linux-<version>.zip, y el plugin
+  #   todavía busca bw-linux-<version>.zip.
+  # - Compatibilidad con nuestro servidor: los clientes 2026.12.0 en adelante
+  #   requieren Vaultwarden 1.38.0, y el servidor tiene la 1.37.5.
+  bitwarden: [ "2026.10.1" ]
   clusterctl: []
   direnv: [ latest ]
   dotnet: []
