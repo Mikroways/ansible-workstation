@@ -8,18 +8,19 @@ y el rol usa [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Fixed
 
-- `bitwarden` en `workstation_asdf_tools` pasa de `[ latest ]` a `[]`. Con
-  `workstation_asdf_install_versions: true`, `asdf install bitwarden latest`
-  fallaba desde Bitwarden CLI 2026.11.0: el zip de Linux cambió de nombre
-  (`bw-bit-linux-*` / `bw-oss-linux-*`) y el plugin de asdf todavía busca
-  `bw-linux-*`. El rol agrega el plugin, pero no instala una versión. Para
-  instalar `bw`, fijá una versión anterior a 2026.11.0 (por ejemplo
-  `bitwarden: [ "2026.10.1" ]`).
+- `bitwarden` en `workstation_asdf_tools` pasa de `[ latest ]` a
+  `[ "2026.10.1" ]`. Con `workstation_asdf_install_versions: true`,
+  `asdf install bitwarden latest` fallaba desde Bitwarden CLI 2026.11.0: el zip
+  de Linux cambió de nombre (`bw-bit-linux-*` / `bw-oss-linux-*`) y el plugin
+  de asdf todavía busca `bw-linux-*`. 2026.10.1 es la última versión que baja
+  el plugin. Además, los clientes 2026.12.0 en adelante requieren
+  Vaultwarden 1.38.0, y el servidor tiene la 1.37.5. Por eso el rol no usa
+  `latest`.
 
 ### Tests
 
-- Escenario `asdf-plugins-only`: verifica que el default de `bitwarden` no
-  tiene versiones.
+- Escenario `asdf-plugins-only`: verifica que el default de `bitwarden` es
+  `2026.10.1`.
 - Escenario `default`: instala `bitwarden` 2026.10.1 y verifica `bw --version`.
 
 ## [2.15.0] - 2026-12-21

@@ -13,15 +13,16 @@
           {{ lookup('ansible.builtin.file',
                     lookup('ansible.builtin.env', 'MOLECULE_PROJECT_DIRECTORY')
                     ~ '/defaults/main/asdf.yml') | from_yaml }}
-    # Con workstation_asdf_install_versions: true, `asdf install bitwarden
-    # latest` falla desde Bitwarden CLI 2026.11.0 (nombre nuevo del zip).
-    - name: Assert the default has no version for bitwarden
+    # 2026.10.1 es la última versión que baja el plugin de asdf y es
+    # compatible con el servidor Vaultwarden 1.37.5.
+    - name: Assert the default version for bitwarden is 2026.10.1
       ansible.builtin.assert:
         that:
-          - role_asdf_defaults.workstation_asdf_tools.bitwarden == []
+          - role_asdf_defaults.workstation_asdf_tools.bitwarden == ["2026.10.1"]
         fail_msg: >-
-          bitwarden tiene versiones en los defaults:
-          {{ role_asdf_defaults.workstation_asdf_tools.bitwarden }}
+          El default de bitwarden es
+          {{ role_asdf_defaults.workstation_asdf_tools.bitwarden }},
+          no ["2026.10.1"]
     - name: List asdf plugins
       ansible.builtin.command: asdf plugin list
       register: plugins
