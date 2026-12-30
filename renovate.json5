@@ -1,0 +1,20 @@
+// Mantiene las versiones de meta/requirements.yml, los roles de los que depende
+// este rol. Lo corre .github/workflows/renovate.yml. Ver "Dependencias del rol" en
+// el README.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Solo los roles. Las dependencias de Python del entorno de pruebas no.
+  enabledManagers: ['ansible-galaxy'],
+  timezone: 'America/Argentina/Buenos_Aires',
+  // Un PR por rol. Nunca propone una versión más vieja.
+  rollbackPrs: false,
+  branchPrefix: 'fix/version-',
+  semanticCommits: 'disabled',
+  commitMessagePrefix: 'fix:',
+  commitMessageAction: 'actualizar',
+  commitMessageTopic: '{{{depName}}}',
+  commitMessageExtra: 'a {{{newVersion}}}',
+  dependencyDashboard: { enabled: false },
+  automerge: false,
+  labels: ['dependencies', 'renovate'],
+}

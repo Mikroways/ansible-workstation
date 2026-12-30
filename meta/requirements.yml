@@ -1,6 +1,11 @@
 ---
+# Los roles se bajan de GitHub, no de Galaxy. Las versiones las actualiza
+# Renovate (renovate.json5).
 - name: geerlingguy.docker
-  version: '8.0.0'
+  src: https://github.com/geerlingguy/ansible-role-docker
+  scm: git
+  version: '8.0.1'
 - name: ruzickap.proxy_settings
   src: https://github.com/ruzickap/ansible-role-proxy_settings
+  scm: git
   version: 'v0.3.0'
