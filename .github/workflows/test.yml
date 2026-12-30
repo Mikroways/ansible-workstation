@@ -22,6 +22,9 @@ jobs:
   molecule:
     name: Molecule (${{ matrix.ansible }})
     runs-on: ubuntu-latest
+    env:
+      # Sin Galaxy: si un rol de meta/requirements.yml no baja de GitHub, falla.
+      ANSIBLE_GALAXY_SERVER: http://127.0.0.1:9/
     strategy:
       fail-fast: false
       matrix:

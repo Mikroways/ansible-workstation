@@ -4,6 +4,23 @@ Todos los cambios importantes del rol `mikroways.workstation` se registran en
 este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el rol usa [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Changed
+
+- `geerlingguy.docker` pasa de 8.0.0 a 8.0.1. En Debian y Ubuntu suma la variable
+  `docker_apt_repo_url`, con el mismo valor de antes por defecto.
+- `geerlingguy.docker` se baja de GitHub y no de Galaxy.
+
+### Added
+
+- Renovate (`renovate.json5` y `.github/workflows/renovate.yml`) propone las
+  versiones nuevas de los roles de `meta/requirements.yml`.
+
+### Tests
+
+- Los escenarios de Molecule corren en el CI con un servidor de Galaxy inválido.
+
 ## [2.15.1] - 2026-12-22
 
 ### Fixed

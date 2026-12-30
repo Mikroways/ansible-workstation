@@ -34,7 +34,7 @@ a trabajar.
 
 Dependemos de los roles especificados en [`meta/requirements.yml`](meta/requirements.yml).
 Por ello, cuando se instale este role, se instalarán los roles que son
-dependencias de forma automática.
+dependencias de forma automática. Se bajan de GitHub, no de Galaxy.
 
 **Es muy importante leer su documentación**, porque si bien este role, maneja
 algunos valores de estos roles, otros valores más específicos pueden setearse
@@ -370,6 +370,21 @@ Otras herramientas del entorno se corren igual:
 ```bash
 uv run ansible-lint .
 ```
+
+### Dependencias del rol
+
+[`meta/requirements.yml`](meta/requirements.yml) fija una versión exacta de cada
+rol, con su repo de GitHub. Las actualiza Renovate, con
+[`renovate.json5`](renovate.json5):
+
+- Corre los domingos a la noche, o a mano desde *Actions > Renovate > Run workflow*.
+- Lee los tags de GitHub. No consulta Galaxy.
+- Abre un PR por rol, y los tests corren en ese PR.
+- Un proyecto que fija estas versiones en su propio `requirements.yml` las tiene
+  que cambiar junto con la de este rol.
+
+Usa la GitHub App de Renovate de la organización. Necesita la App instalada en el
+repo y los secrets `RENOVATE_APP_ID` y `RENOVATE_APP_PRIVATE_KEY`.
 
 ### Matriz de versiones de ansible
 
